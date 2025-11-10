@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Employee Management System</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #74b9ff, #a29bfe);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 40px 20px;
+    }
+    h2 { 
+      color:#2d3436; 
+      margin-bottom:20px; 
+      text-transform:uppercase; 
+      letter-spacing:1px; 
+      text-align:center;
+    }
+    .form-container {
+       background:#fff; 
+       padding:30px 40px; 
+       border-radius:15px; 
+       box-shadow:0 8px 20px rgba(0,0,0,0.15); 
+       max-width:700px; 
+       width:100%; 
+       margin-bottom:40px;
+      }
+    label {
+       display:block; 
+       text-align:left; 
+       margin-top:10px; 
+       font-weight:600; 
+       color:#2d3436;
+      }
+    input[type="text"] { 
+      width:100%; 
+      padding:10px; 
+      margin-top:5px; 
+      border:1px solid #b2bec3; 
+      border-radius:8px; 
+      outline:none; 
+      transition:border-color .3s;
+    }
+    input[type="text"]:focus {
+       border-color:#0984e3; 
+      }
+    .btn {
+       margin-top:20px; 
+       background:#0984e3; 
+       color:white; 
+       border:none; 
+       padding:10px 20px; 
+       border-radius:8px; 
+       font-size:16px; 
+       cursor:pointer; 
+       transition:background .3s; 
+       width:100%;
+      }
+    .btn:hover {
+       background:#74b9ff; 
+      }
+    .error {
+       color:#d63031; 
+       font-size:14px; 
+       margin-top:5px; 
+       text-align:left; 
+      }
+    .dropdown { 
+      position:relative; 
+      margin-top:5px; 
+    }
+    .dropdown-btn { 
+      width:100%; padding:10px; 
+      background:white; 
+      border:1px solid #b2bec3; 
+      border-radius:8px; 
+      text-align:left; 
+      cursor:pointer; 
+    }
+    .dropdown-content { 
+      display:none; 
+      position:absolute; 
+      background:#fff; 
+      box-shadow:0 4px 10px rgba(0,0,0,0.1); 
+      border-radius:8px; 
+      width:100%; 
+      max-height:150px; 
+      overflow-y:auto; 
+      z-index:10;
+      padding:10px;
+    }
+    .dropdown-content label { 
+      display:block; 
+      font-weight:normal; 
+      margin-bottom:5px; 
+    }
+    .selected-items { 
+      display:inline-block; 
+      background:#0984e3; 
+      color:white; 
+      padding:3px 8px; 
+      border-radius:12px; 
+      margin-right:5px; 
+      font-size:13px; 
+    }
+    .table-container { 
+      background:#fff; 
+      padding:20px 30px; 
+      border-radius:15px; 
+      box-shadow:0 8px 20px rgba(0,0,0,0.15);
+      max-width:900px; 
+      width:100%; 
+    }
+    table { 
+      width:100%; 
+      border-collapse:collapse; 
+      text-align:center;
+    }
+    th, td { 
+      border:1px solid #dfe6e9; 
+      padding:10px; 
+    }
+    th { 
+      background:#0984e3; 
+      color:white; 
+      text-transform:uppercase;
+    }
+    td button { 
+      background:#6c5ce7; 
+      border:none; 
+      color:white; 
+      padding:5px 10px; 
+      margin:2px; 
+      border-radius:6px; 
+      cursor:pointer; 
+      transition:background .3s;
+    }
+    td button:hover { 
+      background:#a29bfe; 
+    }
+    td button.delete { 
+      background:#d63031; 
+    }
+    td button.delete:hover { 
+      background:#ff7675; 
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Employee Management System</h2>
+
+    <label for="name">Name:</label>
+    <input type="text" id="name" placeholder="Enter name" />
+    <div id="nameError" class="error"></div>
+
+    <label for="email">Email:</label>
+    <input type="text" id="email" placeholder="Enter Email" />
+    <div id="emailError" class="error"></div>
+
+    <label>Select Role:</label>
+    <div id="roleDropdown" class="dropdown">
+      <div id="roleBtn" class="dropdown-btn">Select Role</div>
+      <div id="roleContent" class="dropdown-content">
+        <label><input type="checkbox" value="Admin"> Admin</label>
+        <label><input type="checkbox" value="Manager"> Manager</label>
+        <label><input type="checkbox" value="Team Lead"> Team Lead</label>
+        <label><input type="checkbox" value="Employee"> Employee</label>
+        <label><input type="checkbox" value="Intern"> Intern</label>
+      </div>
+    </div>
+
+    <label>Select Department:</label>
+    <div id="deptDropdown" class="dropdown">
+      <div id="deptBtn" class="dropdown-btn">Select Department</div>
+      <div id="deptContent" class="dropdown-content">
+        <label><input type="checkbox" value="HR"> HR</label>
+        <label><input type="checkbox" value="IT"> IT</label>
+        <label><input type="checkbox" value="Finance"> Finance</label>
+        <label><input type="checkbox" value="Sales"> Sales</label>
+        <label><input type="checkbox" value="Marketing"> Marketing</label>
+      </div>
+    </div>
+
+    <label for="salary">Salary:</label>
+    <input type="text" id="salary" placeholder="Enter salary" maxlength="40" />
+    <div id="salaryError" class="error"></div>
+
+    <button id="btn" class="btn">Add Employee</button>
+  </div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Sno</th><th>Emp Id</th><th>Name</th><th>Email</th><th>Role</th><th>Department</th><th>Salary</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="empTable"></tbody>
+    </table>
+  </div>
+
+  <script>
+    let employees = [];
+    let editIndex = -1;
+    let selectedRoles = [];
+    let selectedDepts = [];
+
+    window.onload = function () {
+      const stored = localStorage.getItem("employees");
+      if (stored) {
+        employees = JSON.parse(stored);
+        showEmployees();
+      }
+      // real-time listeners (fix: ensure validations run while typing)
+      document.getElementById("name").addEventListener("input", validateName);
+      document.getElementById("email").addEventListener("input", validateEmail);
+      document.getElementById("salary").addEventListener("input", validateSalary);
+    };
+
+    // Generic dropdown setup
+    function setupDropdown(dropdownId, btnId, contentId, selectedArray, label) {
+      const dropdownBtn = document.getElementById(btnId);
+      const dropdownContent = document.getElementById(contentId);
+
+      dropdownBtn.addEventListener("click", () => {
+        dropdownContent.style.display = dropdownContent.style.display === "block" ? "none" : "block";
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(`#${dropdownId}`)) dropdownContent.style.display = "none";
+      });
+
+      // Update pill UI immediately when checkboxes change
+      dropdownContent.addEventListener("change", () => {
+        selectedArray.length = 0;
+        const checked = dropdownContent.querySelectorAll("input:checked");
+        checked.forEach(el => selectedArray.push(el.value));
+        dropdownBtn.innerHTML = selectedArray.length ? selectedArray.map(v => `<span class='selected-items'>${v}</span>`).join(" ") : `Select ${label}`;
+      });
+    }
+
+    setupDropdown("roleDropdown","roleBtn","roleContent",selectedRoles,"Role");
+    setupDropdown("deptDropdown","deptBtn","deptContent",selectedDepts,"Department");
+
+    // ---------- Validation Helpers ----------
+    function validateName() {
+      const name = document.getElementById("name").value.trim();
+      const nameError = document.getElementById("nameError");
+      nameError.textContent = "";
+      if (!name) return nameError.textContent = "Name is required";
+      if (/\s{2,}/.test(name)) return nameError.textContent = "Name cannot have double spaces";
+      if (name.length < 3 || name.length > 20) return nameError.textContent = "Name must be 3 to 20 characters";
+      if (!/^[A-Za-z ]+$/.test(name)) return nameError.textContent = "Name should contain only alphabets and spaces";
+    }
+
+    // Browser-safe email validation (no lookbehind)
+    function validateEmail() {
+      const email = document.getElementById("email").value.trim();
+      const emailError = document.getElementById("emailError");
+      emailError.textContent = "";
+      if (!email) return emailError.textContent = "Email is required";
+
+      // no uppercase
+      if (/[A-Z]/.test(email)) return emailError.textContent = "Email cannot contain capital letters!";
+
+      // must contain exactly one @
+      const atCount = (email.match(/@/g) || []).length;
+      if (atCount !== 1) return emailError.textContent = "Email must contain exactly one '@' symbol!";
+
+      const parts = email.split("@");
+      const local = parts[0] || "";
+      const domain = parts[1] || "";
+
+      // local part checks
+      if (!local) return emailError.textContent = "Missing local part before '@'";
+      if (local.startsWith(".") || local.endsWith(".")) return emailError.textContent = "Local part cannot start or end with a dot!";
+      if (/\.{2,}/.test(local)) return emailError.textContent = "Local part cannot contain consecutive dots!";
+      if (/^[._-]/.test(local) || /[._-]$/.test(local)) return emailError.textContent = "Local part cannot start or end with . _ or -";
+
+      // domain checks
+      if (!domain) return emailError.textContent = "Missing domain after '@'";
+      if (!/\./.test(domain)) return emailError.textContent = "Email must have at least one dot (.) after '@'!";
+      if (/\.{2,}/.test(domain)) return emailError.textContent = "Domain cannot contain consecutive dots!";
+      // domain labels must not start or end with hyphen
+      const labels = domain.split(".");
+      for (let lbl of labels) {
+        if (!lbl.length) return emailError.textContent = "Invalid domain label";
+        if (/^-|-$/.test(lbl)) return emailError.textContent = "Domain labels cannot start or end with hyphen";
+      }
+
+      // basic allowed characters overall
+      const simpleRegex = /^[a-z0-9._%+\-@]+$/;
+      if (!simpleRegex.test(email)) return emailError.textContent = "Email contains invalid characters";
+
+      // final lightweight structural check
+      const finalRegex = /^[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$/;
+      if (!finalRegex.test(email)) return emailError.textContent = "Invalid email format";
+    }
+
+    function validateSalary() {
+      const salary = document.getElementById("salary").value.trim();
+      const salaryError = document.getElementById("salaryError");
+      salaryError.textContent = "";
+      if (!salary) return salaryError.textContent = "Salary is required";
+      if (salary.length > 40) return salaryError.textContent = "Salary cannot exceed 40 characters";
+      // allow integer or float with any decimals (but only digits and one dot)
+      if (!/^\d+(\.\d+)?$/.test(salary)) return salaryError.textContent = "Salary must be a valid number (decimals allowed)";
+      // ensure numeric comparison works (use parseFloat)
+      const num = parseFloat(salary);
+      if (!isFinite(num)) return salaryError.textContent = "Salary must be a valid number";
+    }
+
+    // utility: read checked boxes at submit
+    function getSelectedCheckboxes(contentId) {
+      return Array.from(document.querySelectorAll(`#${contentId} input:checked`)).map(cb => cb.value);
+    }
+
+    // ---------- Add / Update ----------
+    document.getElementById("btn").addEventListener("click", function(){
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const salary = document.getElementById("salary").value.trim();
+
+      // read selections from DOM right before saving (fixes stale-array issues)
+      selectedRoles = getSelectedCheckboxes("roleContent");
+      selectedDepts = getSelectedCheckboxes("deptContent");
+
+      const role = selectedRoles.join(", ");
+      const dept = selectedDepts.join(", ");
+
+      // run validations (they set error messages)
+      validateName();
+      validateEmail();
+      validateSalary();
+
+      const hasError =
+        document.getElementById("nameError").textContent ||
+        document.getElementById("emailError").textContent ||
+        document.getElementById("salaryError").textContent;
+
+      if (hasError) return;
+
+      if (selectedRoles.length === 0) { alert("Please select at least one role!"); return; }
+      if (selectedDepts.length === 0) { alert("Please select at least one department!"); return; }
+
+      if (editIndex === -1) {
+        const empId = Math.floor(Math.random()*9900)+101;
+        employees.push({ empId, name, email, role, dept, salary });
+      } else {
+        employees[editIndex] = { ...employees[editIndex], name, email, role, dept, salary };
+        editIndex = -1;
+        document.getElementById("btn").textContent = "Add Employee";
+      }
+
+      localStorage.setItem("employees", JSON.stringify(employees));
+      clearForm();
+      showEmployees();
+    });
+
+    function clearForm() {
+      document.getElementById("name").value = "";
+      document.getElementById("email").value = "";
+      document.getElementById("salary").value = "";
+      selectedRoles = []; selectedDepts = [];
+      document.querySelectorAll("#roleContent input").forEach(cb => cb.checked = false);
+      document.querySelectorAll("#deptContent input").forEach(cb => cb.checked = false);
+      document.getElementById("roleBtn").innerHTML = "Select Role";
+      document.getElementById("deptBtn").innerHTML = "Select Department";
+      document.getElementById("nameError").textContent = "";
+      document.getElementById("emailError").textContent = "";
+      document.getElementById("salaryError").textContent = "";
+    }
+
+    function showEmployees(){
+      const table = document.getElementById("empTable");
+      table.innerHTML = "";
+      employees.forEach((emp,i) => {
+        table.innerHTML += `
+          <tr>
+            <td>${i+1}</td>
+            <td>${emp.empId}</td>
+            <td>${emp.name}</td>
+            <td>${emp.email}</td>
+            <td>${emp.role}</td>
+            <td>${emp.dept}</td>
+            <td>${emp.salary}</td>
+            <td>
+              <button onclick="editEmployee(${emp.empId})">Edit</button>
+              <button class="delete" onclick="dltEmployee(${emp.empId})">Delete</button>
+            </td>
+          </tr>`;
+      });
+    }
+
+    function editEmployee(empId){
+      const emp = employees.find(e => e.empId === empId);
+      if (!emp) return;
+      document.getElementById("name").value = emp.name;
+      document.getElementById("email").value = emp.email;
+      document.getElementById("salary").value = emp.salary;
+
+      // split and trim to avoid spacing mismatch
+      selectedRoles = emp.role ? emp.role.split(",").map(v=>v.trim()).filter(Boolean) : [];
+      selectedDepts = emp.dept ? emp.dept.split(",").map(v=>v.trim()).filter(Boolean) : [];
+
+      // mark checkboxes accordingly
+      document.querySelectorAll("#roleContent input").forEach(cb => cb.checked = selectedRoles.includes(cb.value));
+      document.querySelectorAll("#deptContent input").forEach(cb => cb.checked = selectedDepts.includes(cb.value));
+
+      document.getElementById("roleBtn").innerHTML = selectedRoles.length ? selectedRoles.map(v => `<span class='selected-items'>${v}</span>`).join(" ") : "Select Role";
+      document.getElementById("deptBtn").innerHTML = selectedDepts.length ? selectedDepts.map(v => `<span class='selected-items'>${v}</span>`).join(" ") : "Select Department";
+
+      editIndex = employees.findIndex(e => e.empId === empId);
+      document.getElementById("btn").textContent = "Update Employee";
+      // run validations once to clear any stale messages
+      validateName(); validateEmail(); validateSalary();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function dltEmployee(empId){
+      employees = employees.filter(emp => emp.empId !== empId);
+      localStorage.setItem("employees", JSON.stringify(employees));
+      showEmployees();
+    }
+  </script>
+</body>
+</html>
